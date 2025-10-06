@@ -1,0 +1,23 @@
+{% extends 'core/base.html' %}
+{% load form_extras %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h5 class="mb-3">{{ title }}</h5>
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Ad Soyad</label>
+    {{ form.full_name|add_class:"form-control" }}
+  </div>
+  <div class="mb-3">
+    <label class="form-label">E-poçt</label>
+    {{ form.email|add_class:"form-control" }}
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Telefon</label>
+    {{ form.phone|add_class:"form-control" }}
+  </div>
+  <button class="btn btn-primary">Yadda saxla</button>
+  <a href="{% url 'customer_list' %}" class="btn btn-light">Geri</a>
+</form>
+{% endblock %}

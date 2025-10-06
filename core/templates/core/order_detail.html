@@ -1,0 +1,33 @@
+{% extends 'core/base.html' %}
+{% block title %}Sifariş #{{ obj.id }}{% endblock %}
+{% block content %}
+<h5 class="mb-3">Sifariş #{{ obj.id }}</h5>
+<p><strong>Müştəri:</strong> {{ obj.customer.full_name }}</p>
+<p><strong>Status:</strong> {{ obj.status }}</p>
+<p><strong>Cəm:</strong> {{ obj.total }}</p>
+<table class="table table-striped mt-3">
+  <thead><tr><th>Məhsul</th><th>Qiymət</th><th>Miqdar</th><th>Cəm</th></tr></thead>
+  <tbody>
+  {% for it in obj.items.all %}
+    <tr>
+      <td>{{ it.product.name }}</td>
+      <td>{{ it.unit_price }}</td>
+      <td>{{ it.qty }}</td>
+      <td>{{ it.line_total }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<form method="post" action="{% url 'order_status_update' obj.pk %}">
+  {% csrf_token %}
+  <div class="input-group" style="max-width:300px;">
+    <select name="status" class="form-select">
+      {% for k,v in obj.STATUS_CHOICES %}
+        <option value="{{ k }}" {% if obj.status == k %}selected{% endif %}>{{ k }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-outline-primary">Statusu dəyiş</button>
+  </div>
+</form>
+<a href="{% url 'order_list' %}" class="btn btn-light mt-3">Geri</a>
+{% endblock %}

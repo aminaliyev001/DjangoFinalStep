@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+{% load form_extras %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h5 class="mb-3">{{ title }}</h5>
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Məhsul adı</label>
+    {{ form.name|add_class:"form-control" }}
+  </div>
+  <div class="mb-3">
+    <label class="form-label">SKU</label>
+    {{ form.sku|add_class:"form-control" }}
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Qiymət</label>
+    {{ form.price|add_class:"form-control" }}
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Stok miqdarı</label>
+    {{ form.qty_in_stock|add_class:"form-control" }}
+  </div>
+  <div class="form-check mb-3">
+    {{ form.is_active }} <label class="form-check-label">Aktiv</label>
+  </div>
+  <button class="btn btn-primary">Yadda saxla</button>
+  <a href="{% url 'product_list' %}" class="btn btn-light">Geri</a>
+</form>
+{% endblock %}

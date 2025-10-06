@@ -1,0 +1,59 @@
+{% extends 'core/base.html' %}
+{% block title %}Məhsullar{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div class="d-flex">
+    <form class="d-flex me-2" method="get">
+      <input type="text" name="q" value="{{ q }}" class="form-control me-2" placeholder="Axtarış: ad və ya SKU">
+      <button class="btn btn-primary">Axtar</button>
+    </form>
+    <div class="btn-group">
+      <a href="{% url 'product_export_excel' %}" class="btn btn-outline-secondary">Excel</a>
+      <a href="{% url 'product_export_csv' %}" class="btn btn-outline-secondary">CSV</a>
+      <a href="{% url 'product_import' %}" class="btn btn-outline-secondary">Import</a>
+    </div>
+  </div>
+  <a href="{% url 'product_create' %}" class="btn btn-success">Yeni məhsul</a>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Ad</th>
+      <th>SKU</th>
+      <th>Qiymət</th>
+      <th>Stok</th>
+      <th>Status</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for x in items %}
+    <tr>
+      <td><a href="{% url 'product_detail' x.slug %}">{{ x.name }}</a></td>
+      <td>{{ x.sku }}</td>
+      <td>{{ x.price }}</td>
+      <td>{{ x.qty_in_stock }}</td>
+      <td>{% if x.is_active %}Aktiv{% else %}Deaktiv{% endif %}</td>
+      <td>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'product_update' x.pk %}">Düzəlt</a>
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'product_delete' x.pk %}">Sil</a>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6">Məlumat yoxdur.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<nav>
+  <ul class="pagination">
+    {% if items.has_previous %}
+      <li class="page-item"><a class="page-link" href="?q={{ q }}&page={{ items.previous_page_number }}">Əvvəlki</a></li>
+    {% endif %}
+    <li class="page-item disabled"><span class="page-link">{{ items.number }} / {{ items.paginator.num_pages }}</span></li>
+    {% if items.has_next %}
+      <li class="page-item"><a class="page-link" href="?q={{ q }}&page={{ items.next_page_number }}">Növbəti</a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endblock %}

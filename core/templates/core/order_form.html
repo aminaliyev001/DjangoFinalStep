@@ -1,0 +1,42 @@
+{% extends 'core/base.html' %}
+{% load form_extras %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h5 class="mb-3">{{ title }}</h5>
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Müştəri</label>
+    {{ form.customer|add_class:"form-select" }}
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Status</label>
+    {{ form.status|add_class:"form-select" }}
+  </div>
+  <hr>
+  <h6>Məhsullar</h6>
+  {{ formset.management_form }}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Məhsul</th>
+        <th>Miqdar</th>
+        <th>Qiymət</th>
+        <th>Sil</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for f in formset %}
+      <tr>
+        <td>{{ f.product|add_class:"form-select" }}</td>
+        <td>{{ f.qty|add_class:"form-control" }}</td>
+        <td>{{ f.unit_price|add_class:"form-control" }}</td>
+        <td>{% if f.instance.pk %}{{ f.DELETE }}{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <button class="btn btn-primary">Yadda saxla</button>
+  <a href="{% url 'order_list' %}" class="btn btn-light">Geri</a>
+</form>
+{% endblock %}

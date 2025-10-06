@@ -1,0 +1,13 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ obj.name }}{% endblock %}
+{% block content %}
+<h5 class="mb-3">{{ obj.name }}</h5>
+<ul class="list-group mb-3">
+  <li class="list-group-item">SKU: {{ obj.sku }}</li>
+  <li class="list-group-item">Qiymət: {{ obj.price }}</li>
+  <li class="list-group-item">Stok: {{ obj.qty_in_stock }}</li>
+  <li class="list-group-item">Status: {% if obj.is_active %}Aktiv{% else %}Deaktiv{% endif %}</li>
+</ul>
+<a class="btn btn-outline-primary" href="{% url 'product_update' obj.pk %}">Düzəlt</a>
+<a class="btn btn-light" href="{% url 'product_list' %}">Geri</a>
+{% endblock %}

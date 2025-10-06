@@ -1,0 +1,54 @@
+{% extends 'core/base.html' %}
+{% block title %}Sifarişlər{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <form class="d-flex" method="get">
+    <select name="status" class="form-select me-2">
+      <option value="">Bütün statuslar</option>
+      <option value="NEW" {% if status == 'NEW' %}selected{% endif %}>NEW</option>
+      <option value="PAID" {% if status == 'PAID' %}selected{% endif %}>PAID</option>
+      <option value="SHIPPED" {% if status == 'SHIPPED' %}selected{% endif %}>SHIPPED</option>
+      <option value="CANCELED" {% if status == 'CANCELED' %}selected{% endif %}>CANCELED</option>
+    </select>
+    <button class="btn btn-primary">Filtrlə</button>
+  </form>
+  <a href="{% url 'order_create' %}" class="btn btn-success">Yeni sifariş</a>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Müştəri</th>
+      <th>Status</th>
+      <th>Cəm</th>
+      <th>Tarix</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for x in items %}
+    <tr>
+      <td>#{{ x.id }}</td>
+      <td>{{ x.customer.full_name }}</td>
+      <td>{{ x.status }}</td>
+      <td>{{ x.total }}</td>
+      <td>{{ x.created_at|date:"d.m.Y H:i" }}</td>
+      <td><a class="btn btn-sm btn-outline-primary" href="{% url 'order_detail' x.pk %}">Bax</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6">Məlumat yoxdur.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<nav>
+  <ul class="pagination">
+    {% if items.has_previous %}
+      <li class="page-item"><a class="page-link" href="?status={{ status }}&page={{ items.previous_page_number }}">Əvvəlki</a></li>
+    {% endif %}
+    <li class="page-item disabled"><span class="page-link">{{ items.number }} / {{ items.paginator.num_pages }}</span></li>
+    {% if items.has_next %}
+      <li class="page-item"><a class="page-link" href="?status={{ status }}&page={{ items.next_page_number }}">Növbəti</a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endblock %}

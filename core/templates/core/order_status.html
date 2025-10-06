@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+{% block title %}Status{% endblock %}
+{% block content %}
+<h5 class="mb-3">Status</h5>
+<form method="post">
+  {% csrf_token %}
+  <select name="status" class="form-select mb-3">
+    {% for k,v in choices %}
+    <option value="{{ k }}" {% if obj.status == k %}selected{% endif %}>{{ k }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-primary">Yadda saxla</button>
+  <a href="{% url 'order_detail' obj.pk %}" class="btn btn-light">Geri</a>
+</form>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h5 class="mb-3">{{ title }}</h5>
+<p>Silinsin?</p>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger">Bəli, sil</button>
+  <a href="javascript:history.back()" class="btn btn-light">Geri</a>
+</form>
+{% endblock %}
